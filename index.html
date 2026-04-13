@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Undangan Tasyakuran Khitan - Rashad Hakeem Darmawan</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Kustomisasi CSS --- */
+        :root {
+            --primary-bg: #fdfdfd;       /* Latar Belakang Utama */
+            --header-bg: #11355b;        /* Latar Belakang Biru Header */
+            --header-text: #ffffff;      /* Warna Teks Header */
+            --gold-light: #c19a5b;       /* Emas Muda */
+            --gold-dark: #a07a40;        /* Emas Tua */
+            --text-dark: #333333;        /* Warna Teks Utama */
+            --shadow: 0 5px 25px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--primary-bg);
+            color: var(--text-dark);
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .undangan-wrapper {
+            max-width: 450px; /* Lebar maksimum seperti layar HP */
+            margin: 0 auto;
+            background: #ffffff;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        /* --- Header Section (Layar HP di Referensi) --- */
+        .cover {
+            background-color: var(--header-bg);
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect width="100%" height="100%" fill="%2311355b"/><ellipse cx="50%" cy="10%" rx="300" ry="150" fill="%230c253e" fill-opacity="0.5"/></svg>'); /* Latar Belakang Melengkung Transparan */
+            color: var(--header-text);
+            padding: 80px 20px 40px;
+            border-radius: 0 0 30px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover-icon {
+            font-size: 40px;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+        }
+
+        .cover h3 { font-family: 'Great Vibes', cursive; font-size: 36px; margin: 0 0 10px; color: var(--gold-light); }
+        .cover h1 { font-family: 'Cinzel', serif; font-size: 32px; font-weight: 600; margin: 0; text-transform: uppercase; letter-spacing: 2px; }
+        .cover .info-text { font-size: 14px; margin: 20px 0 30px; }
+
+        .btn-action {
+            display: inline-block;
+            background: var(--gold-light);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(193, 154, 91, 0.3);
+        }
+        .btn-action:hover { background: var(--gold-dark); transform: translateY(-3px); }
+
+        /* --- Global Ornaments --- */
+        .ornament-dots {
+            display: flex; justify-content: center; gap: 8px;
+            margin: 30px 0;
+        }
+        .ornament-dots span {
+            width: 10px; height: 10px;
+            background: var(--gold-light);
+            transform: rotate(45deg);
+        }
+
+        /* --- Sections Utama --- */
+        .section { padding: 50px 25px; border-bottom: 1px solid #f0f0f0; }
+        .section-header h2 { font-family: 'Cinzel', serif; font-size: 24px; color: var(--gold-dark); margin: 0 0 30px; position: relative; display: inline-block; }
+        .section-header h2::after { content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); width: 50px; height: 2px; background: var(--gold-light); }
+
+        /* --- Profil Anak Section --- */
+        .profile {
+            background-color: #f9f9f9;
+        }
+
+        .main-photo-wrapper {
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            border: 8px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin: 0 auto 25px;
+            position: relative;
+        }
+        .main-photo-wrapper::before {
+            content: ''; position: absolute; top: -10px; left: -10px; right: -10px; bottom: -10px;
+            border: 2px dashed var(--gold-light);
+            border-radius: 50%;
+            animation: rotateOrnament 20s linear infinite;
+        }
+        .main-photo { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; position: relative; z-index: 1; }
+
+        .profile h1.child-name {
+            font-family: 'Great Vibes', cursive;
+            color: var(--gold-light);
+            font-size: 36px;
+            margin: 15px 0 5px;
+        }
+        .profile .parents { font-size: 16px; color: #777; margin-top: 0; }
+
+        /* --- Acara Section --- */
+        .event-details {
+            display: flex; flex-direction: column; gap: 20px;
+        }
+
+        .event-card {
+            background: #ffffff;
+            border: 1px solid rgba(193, 154, 91, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .event-card:hover { border-color: var(--gold-light); transform: translateY(-3px); }
+
+        .event-card i.event-icon { color: var(--gold-light); margin-bottom: 15px; }
+        .event-card h3 { font-size: 18px; color: var(--gold-dark); margin: 0 0 10px; }
+        .event-card p.date { font-size: 20px; font-weight: 600; margin: 0; color: var(--text-dark); }
+        .event-card p.time { font-size: 16px; margin: 5px 0 20px; opacity: 0.8; }
+        .event-card hr { border: none; border-top: 1px solid #f0f0f0; margin: 15px 0; }
+        
+        .event-card .location-title { font-weight: 600; margin-bottom: 5px; }
+        .event-card .location-address { font-size: 13px; opacity: 0.8; line-height: 1.6; margin-bottom: 20px; }
+
+        /* --- Maps Section --- */
+        .maps-iframe-wrapper {
+            border-radius: 15px;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: var(--shadow);
+            margin: 20px 0;
+        }
+
+        /* --- Countdown Section --- */
+        .countdown {
+            background-color: #f9f9f9;
+        }
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .time-block {
+            background: white;
+            border: 1px solid rgba(193, 154, 91, 0.2);
+            width: 70px; height: 80px;
+            border-radius: 10px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        .time-block span.value { font-size: 24px; font-weight: 600; color: var(--gold-dark); }
+        .time-block span.label { font-size: 11px; text-transform: uppercase; color: #777; letter-spacing: 1px; margin-top: 2px; }
+
+        /* --- RSVP / Ucapan Section --- */
+        .form-group { text-align: left; margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--gold-dark); margin-bottom: 8px; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(193, 154, 91, 0.2);
+            border-radius: 8px;
+            font-family: inherit; font-size: 14px;
+            transition: var(--transition);
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--gold-light);
+            box-shadow: 0 0 8px rgba(193, 154, 91, 0.1);
+        }
+        .form-group textarea { resize: vertical; height: 100px; }
+
+        .btn-submit {
+            display: block; width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* --- Footer Section --- */
+        .footer {
+            padding: 40px 20px;
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            border-radius: 30px 30px 0 0;
+            margin-top: -30px;
+            position: relative; z-index: 2;
+        }
+        .footer h4 { font-family: 'Cinzel', serif; font-size: 18px; margin: 0 0 10px; color: var(--gold-light); }
+        .footer p { font-size: 12px; opacity: 0.7; margin: 0; }
+
+        /* --- Base Animations --- */
+        @keyframes rotateOrnament {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeInBasic {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate { animation: fadeInBasic 1s ease-out forwards; opacity: 0; }
+        .del-1 { animation-delay: 0.3s; }
+        .del-2 { animation-delay: 0.6s; }
+
+        /* --- Toast Notification --- */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 25px;
+            padding: 12px 25px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 14px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        #toast.show { visibility: visible; animation: fadeinToast 0.5s, fadeoutToast 0.5s 2.5s; }
+
+        @keyframes fadeinToast { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeoutToast { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+    </style>
+</head>
+<body>
+
+<div class="undangan-wrapper">
+    <header class="cover animate">
+        <i class="fa-solid fa-moon-star fa-3x cover-icon"></i>
+        <h3>Undangan</h3>
+        <h1>Tasyakuran Khitan</h1>
+        <p class="info-text">Kepada Yth. Bapak/Ibu/Saudara/i untuk menghadiri syukuran khitan putra kami:</p>
+        <a href="#buka_undangan" class="btn-action">Buka Undangan</a>
+    </header>
+
+    <div id="buka_undangan"></div>
+
+    <section class="section profile animate del-1">
+        <div class="section-header">
+            <h2>Profil Khitan</h2>
+        </div>
+        
+        <div class="main-photo-wrapper">
+            <img src="image/khitan.jpeg" class="main-photo" alt="Foto Rashad Hakeem Darmawan">
+        </div>
+
+        <h1 class="child-name">Rashad Hakeem Darmawan</h1>
+        <p class="parents">Putra dari Bapak Fulan & Ibu Fulanah</p>
+         <div class="main-photo-wrapper">
+            <img src="image/orangtua.jpeg" class="main-photo" alt="Foto Rashad Hakeem Darmawan">
+        </div>
+    </section>
+
+    <section class="section event animate del-2">
+        <div class="section-header">
+            <h2>Waktu & Lokasi</h2>
+        </div>
+
+        <div class="event-details">
+            <div class="event-card">
+                <i class="fa-regular fa-calendar-star fa-3x event-icon"></i>
+                <h3>Tasyakuran Khitan</h3>
+                <p class="date">Sabtu, 24 Desember 2022</p>
+                <p class="time"><i class="fa-regular fa-clock"></i> 10.00 WIB - Selesai</p>
+                <hr>
+                <p class="location-title"><i class="fa-solid fa-map-pin"></i> Lokasi Acara</p>
+                <p class="location-address">
+                    Jl. Muara Baru Gg. Marlina No. 20 Rt. 010/017<br>
+                    Kel. Penjaringan Jakarta Utara
+                </p>
+                <a href="https://goo.gl/maps/W6pD0N" target="_blank" class="btn-action btn-sm">Petunjuk Ke Lokasi</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section countdown">
+        <div class="section-header">
+            <h2>Menghitung Hari</h2>
+        </div>
+        <p>Insya Allah acara akan di laksanakan pada:</p>
+        <div class="countdown-timer" id="countdown_timer">
+            <div class="time-block"><span class="value" id="days">00</span><span class="label">Days</span></div>
+            <div class="time-block"><span class="value" id="hours">00</span><span class="label">Hours</span></div>
+            <div class="time-block"><span class="value" id="minutes">00</span><span class="label">Min</span></div>
+            <div class="time-block"><span class="value" id="seconds">00</span><span class="label">Sec</span></div>
+        </div>
+    </section>
+
+    <section class="section maps">
+        <div class="section-header">
+            <h2>Lokasi Peta</h2>
+        </div>
+        <div class="maps-iframe-wrapper">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15867.765662705423!2d106.79092822165213!3d-6.126442651042784!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6a1d8213600965%3A0xc6c7694f414840af!2sJl.%20Muara%20Baru%20Gg.%20Marlina!5e0!3m2!1sid!2sid!4v1690000000000!5m2!1sid!2sid" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <section class="section rsvp">
+        <div class="section-header">
+            <h2>RSVP & Kirim Ucapan</h2>
+        </div>
+        <p>Kirim ucapan tulus serta konfirmasi kehadiran Anda.</p>
+        
+        <form id="rsvp_form">
+            <div class="form-group">
+                <label for="name">Nama Lengkap</label>
+                <input type="text" id="name" name="name" placeholder="Masukan Nama Anda" required>
+            </div>
+            <div class="form-group">
+                <label for="status">Konfirmasi Kehadiran</label>
+                <select id="status" name="status" required>
+                    <option value="" disabled selected>Pilih Kehadiran</option>
+                    <option value="hadir">Hadir</option>
+                    <option value="tidak_hadir">Tidak Hadir</option>
+                    <option value="mungkin">Mungkin Hadir</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="message">Ucapan Anda</label>
+                <textarea id="message" name="message" placeholder="Tulis Ucapan Selamat..." required></textarea>
+            </div>
+            <button type="submit" class="btn-action btn-submit">Kirim Ucapan RSVP</button>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <h4>Tasyakuran Khitan</h4>
+        <p>Merupakan Suatu Kehormatan Dan Kebahagiaan Bagi Kami Apabila Bapak/Ibu/Saudara/i Berkenan Hadir.</p>
+        <p>Wassalamu’alaikum Wr. Wb.</p>
+    </footer>
+
+</div>
+
+<div id="toast">RSVP & Ucapan berhasil dikirim!</div>
+
+<script>
+    // --- 1. Fungsi Hitung Mundur (Countdown) ---
+    // Atur Tanggal Acara Disini
+    const eventDate = new Date("December 24, 2026 10:00:00").getTime(); // Contoh: Ganti ke 2026 untuk melihat hitungan mundurnya bekerja
+
+    const countdownFunction = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = eventDate - now;
+
+        const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerHTML = (d < 10) ? "0" + d : d;
+        document.getElementById("hours").innerHTML = (h < 10) ? "0" + h : h;
+        document.getElementById("minutes").innerHTML = (m < 10) ? "0" + m : m;
+        document.getElementById("seconds").innerHTML = (s < 10) ? "0" + s : s;
+
+        if (distance < 0) {
+            clearInterval(countdownFunction);
+            document.getElementById("countdown_timer").innerHTML = "Acara Sudah Berlangsung!";
+        }
+    }, 1000);
+
+    // --- 2. Fungsi RSVP & Ucapan (Simulasi Toast) ---
+    document.getElementById("rsvp_form").addEventListener("submit", function(event) {
+        event.preventDefault(); // Mencegah form reload halaman
+
+        // Simulasi pengiriman data
+        const name = document.getElementById("name").value;
+        const status = document.getElementById("status").value;
+        const message = document.getElementById("message").value;
+
+        // Tampilkan Toast Notification
+        var toast = document.getElementById("toast");
+        toast.className = "show";
+        setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+
+        // Reset Form setelah pengiriman (opsional)
+        document.getElementById("rsvp_form").reset();
+    });
+</script>
+
+</body>
+</html>
